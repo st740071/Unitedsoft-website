@@ -1,0 +1,1637 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Navbar Same Style</title>
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Font Awesome for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    /* Navbar gradient background */
+    .navbar {
+      background: linear-gradient(90deg, #2a00b7, #00c6ff);
+      padding: 0.8rem 2rem;
+    }
+    /* Navbar links */
+    .navbar-nav .nav-link {
+      color: white !important;
+      font-weight: 500;
+      margin: 0 12px;
+      transition: color 0.3s ease;
+    }
+    .navbar-nav .nav-link:hover {
+      color: #ffd700 !important;
+    }
+    /* Apply button */
+    .apply-btn {
+      background: white;
+      color: #00aaff;
+      font-weight: 500;
+      border-radius: 50px;
+      padding: 8px 20px;
+      text-decoration: none;
+      transition: 0.3s;
+      cursor: pointer;
+    }
+    .apply-btn:hover {
+      background: #f1f1f1;
+      color: #0077cc;
+    }
+    /* Logo image */
+    .navbar-brand img {
+      height: 40px; /* size adjust karein */
+    }
+    
+    /* Modal styling */
+    .internship-modal .modal-content {
+      border-radius: 15px;
+      overflow: hidden;
+    }
+    .internship-modal .modal-header {
+      background: linear-gradient(90deg, #2a00b7, #00c6ff);
+      color: white;
+    }
+    .internship-modal .btn-close {
+      filter: invert(1);
+    }
+    .internship-modal .form-control:focus {
+      border-color: #2a00b7;
+      box-shadow: 0 0 0 0.25rem rgba(42, 0, 183, 0.25);
+    }
+    .internship-modal .submit-btn {
+      background: linear-gradient(90deg, #2a00b7, #00c6ff);
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 50px;
+      font-weight: 500;
+      width: 100%;
+      transition: 0.3s;
+    }
+    .internship-modal .submit-btn:hover {
+      opacity: 0.9;
+      transform: translateY(-2px);
+    }
+    
+    /* Rest of your existing CSS remains the same */
+    /* hero section start  */
+    body, html {
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+      background: #fff;
+    }
+
+    /* Hero Section */
+    .hero {
+      position: relative;
+      text-align: center;
+      color: white;
+      padding: 60px 20px 160px;
+      background: linear-gradient(135deg, #2a00b7, #00c6ff);
+      overflow: visible;
+      min-height: 100vh;  
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      align-items: center;
+    }
+
+    .hero h2 { font-size: 3rem; margin: 0; font-weight: bold; animation: fadeInDown 2s ease-in-out; z-index: 3; position: relative; }
+    .hero h4 { font-size: 1.4rem; margin: 5px 0 15px; font-weight: normal; animation: fadeInDown 2s ease-in-out; z-index: 3; position: relative; }
+    .hero p { max-width: 950px; margin: 0 auto; font-size: 1.05rem; line-height: 1.4; animation: fadeInUp 2s ease-in-out; z-index: 3; position: relative; }
+
+    /* Dots */
+    .dots { position: absolute; top: 0; left: 0; width: 100%; height: 100%; overflow: hidden; z-index: 1; pointer-events: none; }
+    .dot { position: absolute; top: calc(var(--i) * 5%); right: -20px; width: 10px; height: 10px; border-radius: 50%; background: var(--color); animation: moveLeft linear infinite; animation-duration: calc(3s + var(--i) * 0.4s); }
+    @keyframes moveLeft { from { transform: translateX(0); opacity: 1; } to { transform: translateX(-110vw); opacity: 0.6; } }
+
+    /* Beams */
+    .beam { position: absolute; width: 100px; height: 200px; background: linear-gradient(to bottom, rgba(255,255,255,0.35), rgba(255,255,255,0)); clip-path: polygon(50% 0, 100% 100%, 0 100%); z-index: 2; filter: blur(1px); opacity: 0.8; }
+    .beam-left { transform: rotate(20deg); left: 30px; }
+    .beam-left.one { top: 10%; }
+    .beam-left.two { top: 35%; }
+    .beam-left.three { top: 60%; }
+    .beam-right { transform: rotate(-20deg); right: 30px; }
+    .beam-right.one { top: 10%; }
+    .beam-right.two { top: 35%; }
+    .beam-right.three { top: 60%; }
+
+    /* Curve */
+    .curve { position: absolute; bottom: 0; left: 0; width: 100%; line-height: 0; z-index: 2; }
+
+    @keyframes fadeInDown { from { opacity: 0; transform: translateY(-20px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes fadeInUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* Services Section */
+    .services-section {
+      position: absolute;
+      bottom: -160px;  /* aur neeche overlap ke liye */
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      z-index: 5;
+      padding: 0 20px 100px;
+      min-height: 450px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .services { display: flex; justify-content: center; flex-wrap: wrap; gap: 25px; }
+
+    .service-box {
+      background: white;
+      color: black;
+      width: 200px;
+      min-height: 360px;
+      padding: 35px;
+      border-radius: 10px;
+      text-align: center;
+      transition: 0.3s;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      box-shadow: 0 5px 25px rgba(0,0,0,0.15);
+    }
+
+    .service-box:hover { background: #3a0066; color: white; }
+    .service-box img { width: 60px; height: 60px; margin-bottom: 15px; }
+    .service-box h2 { font-size: 1.2rem; margin: 10px 0; }
+    .service-box p { font-size: 0.95rem; line-height: 1.4; }
+
+    /* Alternate vertical alignment */
+    .service-box:nth-child(1),
+    .service-box:nth-child(3) { transform: translateY(-10px); }
+    .service-box:nth-child(2),
+    .service-box:nth-child(4) { transform: translateY(10px); }
+
+    /* Responsive */
+    @media (max-width: 900px) { .services { gap: 15px; } .service-box { width: 45%; } }
+    @media (max-width: 600px) { 
+      .services-section { 
+        position: relative; 
+        bottom: 0; 
+        transform: none; 
+        min-height: auto; 
+        padding-bottom: 40px; 
+      } 
+      .service-box { width: 90%; transform: translateY(0) !important; } 
+    }
+
+     body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+    }
+
+    .about-section {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 30px;
+      padding: 40px;
+    }
+
+    .about-video {
+      flex: 1;
+      position: relative;
+    }
+
+    .about-video iframe {
+      width: 100%;
+      height: 315px;
+      border-radius: 10px;
+    }
+
+    .close-btn {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      padding: 5px 12px;
+      background: red;
+      color: #fff;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .about-content {
+      flex: 1;
+    }
+
+    .about-content h4 {
+      color: #555;
+      margin-bottom: 10px;
+    }
+
+    .about-content h2 {
+      margin: 10px 0;
+      color: #222;
+    }
+
+    .about-content p {
+      margin: 10px 0;
+      line-height: 1.6;
+      color: #444;
+    }
+     body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f4f4f4;
+    }
+
+    .pos-section {
+      text-align: center;
+      padding: 50px 5%;
+      background: #fff;
+    }
+
+    .pos-section h2 {
+      font-size: 32px;
+      margin-bottom: 30px;
+      font-weight: bold;
+      color: #333;
+    }
+
+    .pos-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      max-width: 1100px;   /* width control */
+      margin: 0 auto;      /* center align */
+    }
+
+    .pos-card {
+      background:  #8524b3;
+      color: white;
+      padding: 30px 20px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-align: center;
+      border: 1px solid #fff;
+    }
+
+    .pos-card:hover {
+      background: white;
+      color: black;
+    }
+
+    .pos-card img {
+      width: 60px;
+      height: 60px;
+      margin-bottom: 15px;
+    }
+
+    .pos-card h3 {
+      font-size: 20px;
+      margin-bottom: 10px;
+    }
+
+    .pos-card p {
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    /* Responsive */
+    @media (max-width: 992px) {
+      .pos-grid {
+        grid-template-columns: repeat(2, 1fr);
+        max-width: 700px;
+      }
+    }
+
+    @media (max-width: 576px) {
+      .pos-grid {
+        grid-template-columns: 1fr;
+        max-width: 350px;
+      }
+    }
+     body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f4f4f4;
+    }
+
+    .projects-section {
+      text-align: center;
+      padding: 60px 5%;
+      background: #fff;
+    }
+
+    .projects-section h4 {
+      font-size: 18px;
+      color: purple;
+      margin-bottom: 10px;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+    }
+
+    .projects-section h2 {
+      font-size: 32px;
+      font-weight: bold;
+      color: #333;
+      margin-bottom: 10px;
+      text-transform: uppercase;
+    }
+
+    .projects-section h3 {
+      font-size: 20px;
+      font-weight: normal;
+      margin-bottom: 40px;
+      color: #555;
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 320px); /* har row me 3 fixed cards */
+      justify-content: center; /* grid ko center align karega */
+      gap: 30px; /* cards aur rows ke beech ka gap */
+    }
+
+    .project-card {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      border-radius: 12px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      overflow: hidden;
+      transition: all 0.3s ease-in-out;
+      text-align: center;
+      width: 320px; /* fix card width */
+    }
+
+    .project-card:hover {
+      background: rgba(173, 216, 230, 0.2);
+      transform: translateY(-5px);
+      box-shadow: 0 6px 15px rgba(0, 191, 255, 0.4);
+    }
+
+    .project-card img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+    }
+
+    .project-card button {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      outline: none;
+      background: rgb(58, 91, 241) ;
+      color: #fff;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .project-card button:hover {
+      background: rgb(58, 91, 241);
+      color: #000;
+    }
+
+    /* Responsive - tablet pe 2 cards */
+    @media (max-width: 991px) {
+      .projects-grid {
+        grid-template-columns: repeat(2, 320px);
+      }
+    }
+
+    /* Mobile pe 1 card */
+    @media (max-width: 600px) {
+      .projects-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+
+
+    
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f8fbff;
+    }
+
+    .stats-container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 60px 20px;
+    }
+
+    .stats-box {
+      background: linear-gradient(135deg, #ff3b3b, #ff5f57);
+      border-radius: 15px;
+      padding: 50px 30px;
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      width: 90%;
+      max-width: 1000px;
+      box-shadow: 0px 10px 40px rgba(255, 59, 59, 0.3);
+      color: #fff;
+      flex-wrap: wrap;
+      text-align: center;
+    }
+
+    .stat {
+      flex: 1 1 200px;
+      margin: 20px 10px;
+    }
+
+    .stat h2 {
+      font-size: 42px;
+      font-weight: bold;
+      margin: 10px 0;
+    }
+
+    .stat p {
+      font-size: 16px;
+      font-weight: 600;
+      color: #ffe7a8;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .stats-box {
+        flex-direction: column;
+        padding: 40px 20px;
+      }
+      .stat h2 {
+        font-size: 36px;
+      }
+    }
+
+
+    
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #fff;
+    }
+
+    .why-choose {
+      position: relative;
+      padding: 80px 10%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 40px;
+      flex-wrap: wrap;
+      overflow: hidden;
+    }
+
+    /* Background Blue Shape */
+    .why-choose::after {
+      content: "";
+      position: absolute;
+      top: 50px;
+      right: -300px;  /* ✅ aur right side bhej diya */
+      width: 380px;
+      height: 380px;
+      background: #00bfff;
+      border-radius: 200px;
+      transform: rotate(40deg);
+      z-index: -1;
+    }
+
+    .left {
+      flex: 1 1 500px;
+    }
+
+    .left h5 {
+      color: #6c7a89;
+      text-transform: uppercase;
+      font-size: 14px;
+      letter-spacing: 1px;
+    }
+
+    .left h2 {
+      font-size: 32px;
+      font-weight: 700;
+      margin: 10px 0 30px;
+    }
+
+    .accordion {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    .accordion-item {
+      background: #fff;
+      border-radius: 15px;
+      box-shadow: 0px 4px 15px rgba(0,0,0,0.1);
+      padding: 20px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .accordion-item.active {
+      background: #f9f5ff;
+    }
+
+    .accordion-item h4 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: bold;
+      color: #7c3aed;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .accordion-item p {
+      font-size: 14px;
+      margin-top: 10px;
+      display: none;
+      color: #444;
+    }
+
+    .accordion-item.active p {
+      display: block;
+    }
+
+    .accordion-item span {
+      font-size: 18px;
+      color: #7c3aed;
+    }
+
+    .right {
+      flex: 1 1 400px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .right img {
+      max-width: 70%;       /* ✅ image thodi chhoti */
+      margin-right: -60px;  /* ✅ thoda right push */
+      border-radius: 15px;
+      object-fit: cover;
+      position: relative;
+      z-index: 1;           /* ✅ hamesha blue shape ke upar */
+    }
+
+    /* Responsive */
+    @media (max-width: 992px) {
+      .why-choose {
+        flex-direction: column;
+        padding: 60px 5%;
+      }
+
+      .left h2 {
+        font-size: 28px;
+      }
+
+      .right img {
+        max-width: 80%;
+        margin-right: 0; /* ✅ mobile par centered */
+      }
+
+      .why-choose::after {
+        right: -150px;   /* ✅ mobile par thoda adjust */
+        top: 100px;
+        width: 250px;
+        height: 250px;
+      }
+    }
+
+
+
+    
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f8f9fa;
+    }
+
+    /* Section */
+    .portfolio-section {
+      text-align: center;
+      padding: 60px 20px;
+    }
+
+    .portfolio-section h2 {
+      font-size: 32px;
+      color: #000;
+      margin-bottom: 10px;
+    }
+
+    .underline {
+      width: 80px;
+      height: 3px;
+      background: #000;
+      margin: 0 auto 40px auto;
+      border-radius: 2px;
+    }
+
+    /* Grid for images */
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(2, auto); /* ✅ 2 columns */
+      gap: 60px; /* ✅ Horizontal + Vertical dono side 60px gap */
+      justify-content: center;
+      align-items: center;
+    }
+
+    /* Image size control */
+    .portfolio-grid img {
+      max-width: 400px;  /* ✅ Size badhaya: pehle 350px tha */
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 0;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .portfolio-grid {
+        grid-template-columns: 1fr; /* ✅ Mobile par ek ek image */
+        gap: 30px; /* ✅ Mobile par thoda kam gap */
+      }
+      .portfolio-grid img {
+        max-width: 100%; /* ✅ Mobile screen par full width */
+      }
+    }
+
+    
+    :root{
+      --img-w: 420px;         /* desktop image width */
+      --img-w-tablet: 360px;  /* tablet image width */
+      /* larger stair offsets (more pronounced steps) */
+      --step-1: 120px;        /* 1st (lowest) */
+      --step-2: 80px;         /* 2nd */
+      --step-3: 40px;         /* 3rd */
+      --step-4: 0px;          /* 4th (highest) */
+    }
+
+    *{box-sizing: border-box;}
+    body{
+      margin:0;
+      font-family: Arial, Helvetica, sans-serif;
+      background:#f8f9fa;
+      color:#111;
+    }
+
+    .team-section{
+      text-align:center;
+      padding:60px 20px;
+      overflow: visible;
+    }
+
+    .team-section h2{
+      font-size:32px;
+      margin:0 0 10px;
+    }
+
+    .underline{
+      width:80px;
+      height:3px;
+      background:#000;
+      margin:0 auto 40px;
+      border-radius:2px;
+    }
+
+    /* Single-row layout with fixed column widths */
+    .team-grid{
+      display: grid;
+      grid-auto-flow: column;
+      grid-auto-columns: var(--img-w);
+      gap: 10px;             /* ✅ 10px horizontal + vertical gap */
+      justify-content: center;
+      align-items: end;      /* align bottoms so translateY creates steps */
+    }
+
+    .team-member{
+      width: var(--img-w);
+      margin: 0;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+      /* NO hover transitions - fixed layout */
+      transition: none;
+    }
+
+    .team-member img{
+      width: 100%;
+      height: auto;
+      display:block;
+      border-radius: 12px 12px 0 0;
+      object-fit: cover;
+      box-shadow: 0 10px 24px rgba(0,0,0,0.06);
+      transition: none; /* disable hover animation */
+    }
+
+    /* White name card directly under image, equal width */
+    .member-name{
+      width: 100%;
+      background: #fff;
+      color: #111;
+      padding: 12px 10px;
+      font-weight:600;
+      border-radius: 0 0 12px 12px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+      margin-top: 0;
+    }
+
+    /* Fixed stair offsets (no hover) */
+    .team-member:nth-child(1){ transform: translateY(var(--step-1)); }
+    .team-member:nth-child(2){ transform: translateY(var(--step-2)); }
+    .team-member:nth-child(3){ transform: translateY(var(--step-3)); }
+    .team-member:nth-child(4){ transform: translateY(var(--step-4)); }
+
+    /* Tablet: two columns, smaller steps */
+    @media (max-width: 992px){
+      .team-grid{
+        grid-auto-columns: var(--img-w-tablet);
+      }
+      .team-member{ width: var(--img-w-tablet); }
+
+      /* scaled-down stair offsets for tablet */
+      .team-member:nth-child(1){ transform: translateY(80px); }
+      .team-member:nth-child(2){ transform: translateY(50px); }
+      .team-member:nth-child(3){ transform: translateY(25px); }
+      .team-member:nth-child(4){ transform: translateY(0px); }
+    }
+
+    /* Mobile: single column, remove stagger for readability */
+    @media (max-width: 576px){
+      .team-grid{
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 20px;
+        padding: 0 10px;
+      }
+      .team-member{
+        width: 100%;
+        transform: translateY(0) !important; /* reset */
+      }
+      .team-member img{ border-radius: 12px; }
+      .member-name{ max-width: 100%; border-radius: 0 0 12px 12px; }
+    }
+
+    
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f8f9fa;
+      text-align: center;
+    }
+
+    /* Centered marquee container */
+    .marquee-container {
+      width: 70%;               
+      margin: 40px auto;        
+      overflow: hidden;         
+      padding: 10px 0;
+    }
+
+    .marquee {
+      display: flex;
+      gap: 20px;                
+      animation: scroll 18s linear infinite;
+    }
+
+    .marquee img {
+      width: 150px;
+      height: 100px;
+      object-fit: cover;
+      border-radius: 8px;
+      transition: all 0.3s ease;
+      filter: grayscale(100%) brightness(200%) opacity(0.5); /* light white look */
+    }
+
+    /* Hover par asli rang aajaye */
+    .marquee img:hover {
+      filter: none;
+      opacity: 1;
+      transform: scale(1.05); /* halka zoom effect */
+    }
+
+    @keyframes scroll {
+      from { transform: translateX(100%); }
+      to   { transform: translateX(-100%); }
+    }
+
+
+     body {
+      font-family: Arial, sans-serif;
+      background: #f9f9f9;
+    }
+
+    .testimonial-section {
+      padding: 80px 0;
+      position: relative;
+    }
+
+    .testimonial-heading small {
+      color: #6c63ff;
+      font-weight: bold;
+      letter-spacing: 1px;
+    }
+
+    /* Purple background card */
+    .testimonial-bg {
+      background: linear-gradient(135deg,  #8524b3,  #8524b3);
+      border-radius: 20px;
+      width: 350px;   /* width */
+      height: 500px;  /* height */
+      position: absolute;
+      top: 50%;
+      left: 0;
+      transform: translateY(-50%);
+      z-index: 1; /* behind white card */
+    }
+
+    /* White testimonial card */
+    .testimonial-box {
+      background: #fff;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+      width: 600px;   /* width */
+      height: 400px;  /* updated height */
+      text-align: center;
+      position: absolute;
+      top: 50%;
+      left: 100px; /* overlap purple bg */
+      transform: translateY(-50%);
+      transition: opacity 0.5s ease, transform 0.5s ease;
+      opacity: 0;
+      z-index: 2; /* above purple */
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .testimonial-box.active {
+      opacity: 1;
+      transform: translateY(-50%) scale(1);
+    }
+
+    .testimonial-author {
+      font-weight: bold;
+      margin-top: 20px;
+    }
+
+    .testimonial-role {
+      font-size: 14px;
+      color: gray;
+    }
+
+    .nav-arrows {
+      margin-top: 30px;
+    }
+
+    .nav-arrows button {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: none;
+      background: #fff;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      margin: 0 5px;
+      transition: 0.3s;
+    }
+
+    .nav-arrows button:hover {
+      background: #8524b3;
+      color: #fff;
+    }
+
+    .testimonial-wrapper {
+      position: relative;
+      min-height: 500px; /* same as purple bg */
+    }
+
+
+     body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      min-height: 2000px; /* demo ke liye */
+    }
+
+    footer {
+      background: linear-gradient(90deg, #002ead, #0072ff);
+      color: #fff;
+      padding: 60px 0 20px;
+      position: relative;
+    }
+
+    footer h5 {
+      font-weight: bold;
+      margin-bottom: 20px;
+    }
+
+    footer a {
+      color: #dbeafe;
+      text-decoration: none;
+      display: block;
+      margin-bottom: 8px;
+      transition: 0.3s;
+    }
+
+    footer a:hover {
+      color: #fff;
+      padding-left: 5px;
+    }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.2);
+      margin-top: 30px;
+      padding-top: 15px;
+      text-align: center;
+      font-size: 14px;
+    }
+
+    .social-icons a {
+      color: #fff;
+      font-size: 18px;
+      margin-right: 10px;
+      transition: 0.3s;
+    }
+
+    .social-icons a:hover {
+      color: #ffd700;
+    }
+
+    /* Footer Logo Size */
+    .footer-logo {
+      max-width: 100px;  /* logo chhota kar diya */
+      height: auto;
+    }
+
+    /* Scroll to top button */
+    #scrollTopBtn {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      width: 45px;
+      height: 45px;
+      border-radius: 50%;
+      background: #fff;
+      color: #0072ff;
+      border: none;
+      outline: none;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+      cursor: pointer;
+      transition: 0.3s;
+      z-index: 1000;
+    }
+
+    #scrollTopBtn:hover {
+      background: #0072ff;
+      color: #fff;
+    }
+
+    /* Responsive tweaks */
+    @media (max-width: 768px) {
+      footer {
+        text-align: center;
+      }
+
+      footer .col-md-3 {
+        margin-bottom: 30px;
+      }
+
+      .social-icons {
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg">
+    <div class="container-fluid">
+      <!-- Logo image -->
+      <a class="navbar-brand" href="#">
+        <img src="footer-logo  4.png" alt="Company Logo">
+      </a>
+
+      <!-- Toggler for mobile -->
+      <button class="navbar-toggler text-white" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <!-- Navbar items -->
+      <div class="collapse navbar-collapse justify-content-center" id="navbarNav">
+        <ul class="navbar-nav mb-2 mb-lg-0">
+          <li class="nav-item"><a class="nav-link active" href="#">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="index 1.html">About Us</a></li>
+          <li class="nav-item"><a class="nav-link" href="index 2.html">POS</a></li>
+          <li class="nav-item"><a class="nav-link" href="#">Services</a></li>
+          <li class="nav-item"><a class="nav-link" href="#">Portfolio</a></li>
+          <li class="nav-item"><a class="nav-link" href="#">Blog</a></li>
+          <li class="nav-item"><a class="nav-link" href="#">Contact Us</a></li>
+        </ul>
+      </div>
+
+      <!-- Apply button - Now with data attribute to trigger modal -->
+      <a href="#" class="apply-btn" data-bs-toggle="modal" data-bs-target="#internshipModal">Apply for Internship</a>
+    </div>
+  </nav>
+
+  <!-- Internship Application Modal -->
+  <div class="modal fade internship-modal" id="internshipModal" tabindex="-1" aria-labelledby="internshipModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="internshipModalLabel">Apply for Internship</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <form id="internshipForm">
+            <div class="mb-3">
+              <label for="fullName" class="form-label">Full Name</label>
+              <input type="text" class="form-control" id="fullName" required>
+            </div>
+            <div class="mb-3">
+              <label for="email" class="form-label">Email Address</label>
+              <input type="email" class="form-control" id="email" required>
+            </div>
+            <div class="mb-3">
+              <label for="phone" class="form-label">Phone Number</label>
+              <input type="tel" class="form-control" id="phone" required>
+            </div>
+            <div class="mb-3">
+              <label for="education" class="form-label">Education Level</label>
+              <select class="form-select" id="education" required>
+                <option value="" selected disabled>Select your education level</option>
+                <option value="highschool">High School</option>
+                <option value="bachelor">Bachelor's Degree</option>
+                <option value="master">Master's Degree</option>
+                <option value="phd">PhD</option>
+              </select>
+            </div>
+            <div class="mb-3">
+              <label for="field" class="form-label">Field of Interest</label>
+              <select class="form-select" id="field" required>
+                <option value="" selected disabled>Select your field of interest</option>
+                <option value="web">Web Development</option>
+                <option value="mobile">Mobile App Development</option>
+                <option value="design">UI/UX Design</option>
+                <option value="seo">SEO/Digital Marketing</option>
+                <option value="data">Data Science</option>
+              </select>
+            </div>
+            <div class="mb-3">
+              <label for="message" class="form-label">Why are you interested in this internship?</label>
+              <textarea class="form-control" id="message" rows="3" required></textarea>
+            </div>
+            <div class="mb-3">
+              <label for="resume" class="form-label">Upload Resume (PDF, DOC, DOCX)</label>
+              <input type="file" class="form-control" id="resume" accept=".pdf,.doc,.docx" required>
+            </div>
+            <button type="submit" class="submit-btn">Submit Application</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Rest of your HTML content remains the same -->
+  <!-- hero section start --> <!-- Hero Section -->
+  <section class="hero">
+
+    <!-- Dots -->
+    <div class="dots">
+      <div class="dot" style="--i:1; --color:#ff4081;"></div>
+      <div class="dot" style="--i:2; --color:#ffeb3b;"></div>
+      <div class="dot" style="--i:3; --color:#4caf50;"></div>
+      <div class="dot" style="--i:4; --color:#ff9800;"></div>
+      <div class="dot" style="--i:5; --color:#03a9f4;"></div>
+      <div class="dot" style="--i:6; --color:#e91e63;"></div>
+      <div class="dot" style="--i:7; --color:#9c27b0;"></div>
+      <div class="dot" style="--i:8; --color:#8bc34a;"></div>
+      <div class="dot" style="--i:9; --color:#ffc107;"></div>
+      <div class="dot" style="--i:10; --color:#00bcd4;"></div>
+    </div>
+
+    <!-- Beams -->
+    <div class="beam beam-left one"></div>
+    <div class="beam beam-left two"></div>
+    <div class="beam beam-left three"></div>
+    <div class="beam beam-right one"></div>
+    <div class="beam beam-right two"></div>
+    <div class="beam beam-right three"></div>
+
+   <!-- Text Content -->
+    <h2>Welcome to United Soft</h2>
+    <h4>Software house in Pakistan | IT software company</h4>
+    <p>
+      United Software Company is a top software house in Pakistan that was established in 2012. 
+      As a leading IT software company, we have been driving innovation and delivering high-quality 
+      solutions to meet the needs of the industry of Software house in Pakistan. As a leading IT 
+      software company, we have been driving innovation and delivering high-quality solutions to 
+      meet the evolving needs of the industry. Recognized as the Top software house in Pakistan, 
+      we continue to provide acknowledge services that cater to the diverse needs of our clients. 
+      We are the premier software house in Multan. Recognized as the biggest software house in 
+      Pakistan, offering the best services and solutions to meet our clients' needs. As we are IT 
+      service company, we offer best services such as Website Development, Digital Marketing, Social 
+      Media Marketing, and Mobile App Development. As the best software developers in Pakistan, we 
+      also provide additional services, including Website Designing, API Development, WordPress 
+      Development, SEO Services, eCommerce solutions, and iOS App Development. We are responsible 
+      for the working, and we try to keep the best relationship with our customers. Our best software 
+      house in Pakistan has been spreading the best services in the IT industry for the last twelve 
+      years, establishing itself as the biggest IT company in Pakistan. As Pakistan's top software 
+      house, we take pride in offering a wide range of IT services, from custom software development 
+      to mobile app solutions.
+    </p>
+    <!-- Curve -->
+    <div class="curve">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320">
+        <path fill="#fff" fill-opacity="1" d="M0,160 C360,400 1080,-80 1440,160 L1440,320 L0,320 Z"></path>
+      </svg>
+    </div>
+
+    <!-- Services Boxes -->
+    <section class="services-section">
+      <div class="services">
+        <div class="service-box">
+          <img src="https://img.icons8.com/ios-filled/100/000000/code.png" alt="Web Development Logo">
+          <h2>Web Development</h2>
+          <p>We create responsive and modern websites for businesses of all sizes.</p>
+        </div>
+        <div class="service-box">
+          <img src="https://img.icons8.com/ios-filled/100/000000/shopping-cart.png" alt="E-commerce Logo">
+          <h2>E-commerce Development</h2>
+          <p>We build powerful online stores that drive sales and engagement.</p>
+        </div>
+        <div class="service-box">
+          <img src="https://img.icons8.com/ios-filled/100/000000/wordpress.png" alt="WordPress Logo">
+          <h2>WordPress Development</h2>
+          <p>Custom WordPress sites with premium themes and plugins integration.</p>
+        </div>
+        <div class="service-box">
+        <img src="https://img.icons8.com/ios-filled/100/000000/seo.png" alt="SEO Logo">
+          <h2>SEO Services</h2>
+          <p>Optimize your website to rank higher in search engines and gain traffic.</p>
+        </div>
+      </div>
+    </section> 
+  </section>
+    <section class="about-section" style="margin-top: 150px;">
+    <!-- Left Side YouTube Video -->
+    <div class="about-video">
+      <!-- Close Button -->
+      <button class="close-btn" onclick="stopVideo()">Close</button>
+
+      <!-- Embed YouTube Video with autoplay + mute -->
+      <iframe id="youtubeVideo"
+              src="https://www.youtube.com/embed/EX7ETlRlKDw?autoplay=1&mute=1&enablejsapi=1&rel=0&modestbranding=1" 
+              title="YouTube video player" 
+              frameborder="0" 
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+              allowfullscreen>
+      </iframe>
+    </div>
+
+    <!-- Right Side Content -->
+    <div class="about-content">
+      <h4><i>About Us</i></h4>
+      <h2><b>United Software Company</b></h2>
+      <p>
+        Turning dreams into digital reality – that's United Soft. For over many years,
+         we've helped companies achieve remarkable financial growth and build unforgettable brands through visionary software solutions.
+      </p>
+      <p>
+        United Software Solutions is a professional <b style="color: #562eda;">software development company</b>,
+         best software solution company in Pakistan. We specialize in online software, POS, Accounting Software, Inventory System, IOS, Android Applications, Website Design, Website re-designing, Web Development, SEO, and Graphic Designing.
+      </p>
+      <p>
+        If you are looking for an <b style="color: #562eda;">IT software solutions company</b>, then United Soft is your best choice.
+      </p>
+    </div>
+  </section>
+    <section class="pos-section">
+    <h2>Point of Sale Software</h2>
+    <div class="pos-grid">
+      
+      <div class="pos-card">
+        <img src="https://img.icons8.com/ios-filled/100/factory.png" alt="Factory Software">
+        <h3>Factory Software</h3>
+        <p>Manage production, staff, and workflow efficiently with our factory management system.</p>
+      </div>
+
+      <div class="pos-card">
+        <img src="https://img.icons8.com/ios-filled/100/hospital-room.png" alt="Medical Store">
+        <h3>Medical Store</h3>
+        <p>Track medicines, sales, and stock in your medical store with ease and accuracy.</p>
+      </div>
+
+      <div class="pos-card">
+        <img src="https://img.icons8.com/ios-filled/100/warehouse.png" alt="Stock Management">
+        <h3>Stock Management</h3>
+        <p>Keep full control of inventory, alerts for low stock, and detailed reports.</p>
+      </div>
+
+      <div class="pos-card">
+        <img src="https://img.icons8.com/ios-filled/100/accounting.png" alt="Accounts Software">
+        <h3>Accounts Software</h3>
+        <p>Maintain your business accounts, ledgers, and balance sheets easily.</p>
+      </div>
+
+      <div class="pos-card">
+        <img src="https://img.icons8.com/ios-filled/100/shopping-cart.png" alt="Whole Sale System">
+        <h3>Whole Sale System</h3>
+        <p>Specialized wholesale billing and stock system for bulk business operations.</p>
+      </div>
+
+      <div class="pos-card">
+        <img src="https://img.icons8.com/ios-filled/100/ticket.png" alt="Token System">
+        <h3>Token System</h3>
+        <p>Queue and token management for hospitals, banks, and service centers.</p>
+      </div>
+
+      <div class="pos-card">
+        <img src="https://img.icons8.com/ios-filled/100/sell-stock.png" alt="Sales Purchase">
+        <h3>Sales Purchase</h3>
+        <p>Manage purchase orders, vendor invoices, and sales transactions smoothly.</p>
+      </div>
+
+      <div class="pos-card">
+        <img src="https://img.icons8.com/ios-filled/100/open-box.png" alt="Inventory System">
+        <h3>Inventory System</h3>
+        <p>Powerful inventory control with reporting, tracking, and live updates.</p>
+      </div>
+
+    </div>
+  </section>
+  
+  <section class="projects-section">
+    <h4>Our Projects</h4>
+    <h2>SOME OF OUR WORK</h2>
+    <h3>ALL</h3>
+
+    <div class="projects-grid">
+      <div class="project-card">
+        <img src="image 1.png" alt="UAE Uniforms">
+        <button>Edina Taxi Service</button>
+      </div>
+
+      <div class="project-card">
+        <img src="image 2.png" alt="MSP Luxury Limo">
+        <button>MSP Luxury Limo</button>
+      </div>
+
+      <div class="project-card">
+        <img src="image 3.png" alt="Airport Vip Limo Toronto">
+        <button>Airport Vip Limo Toronto</button>
+      </div>
+
+      <div class="project-card">
+        <img src="image 4.png" alt="Luxur Skin Care">
+        <button>UAE Uniforms</button>
+      </div>
+
+      <div class="project-card">
+        <img src="image 5.png" alt="Sakims College">
+        <button>Luxur Skin Care</button>
+      </div>
+
+      <div class="project-card">
+        <img src="image 6.png" alt="Sakims College">
+        <button>Sakims College</button>
+      </div>
+
+      <div class="project-card">
+        <img src="image 7.png" alt="Eastcom Electronics Store">
+        <button>Eastcom Electronics Store</button>
+      </div>
+
+      <div class="project-card">
+        <img src="image 8.png" alt="Airport Vip Limo">
+        <button>Airport Vip Limo</button>
+      </div>
+
+      <div class="project-card">
+        <img src="image 9.png" alt="TC Black Car">
+        <button>TC Black Car</button>
+      </div>
+    </div>
+  </section>
+  
+  <section class="stats-container">
+    <div class="stats-box">
+      <div class="stat">
+        <p>● Customers</p>
+        <h2 class="counter" data-target="500">0</h2><span style="font-size: 28px;">+</span>
+      </div>
+      <div class="stat">
+        <p>● Projects</p>
+        <h2 class="counter" data-target="3000">0</h2><span style="font-size: 28px;">+</span>
+      </div>
+      <div class="stat">
+        <p>● Employees</p>
+        <h2 class="counter" data-target="20">0</h2><span style="font-size: 28px;">+</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="why-choose">
+    <div class="left">
+      <h5>• Why Choose Us</h5>
+      <h2>Best software house in Pakistan</h2>
+      
+      <div class="accordion">
+        <div class="accordion-item active">
+          <h4>Keyword & Market Research <span>↑</span></h4>
+          <p>Change your strategy with expert keyword and market research! We pinpoint the terms that matter, helping you attract the right audience.</p>
+        </div>
+        <div class="accordion-item">
+          <h4>Social Media Promotion <span>↓</span></h4>
+          <p>Boost your online presence with creative and effective social media campaigns tailored to your brand.</p>
+        </div>
+        <div class="accordion-item">
+          <h4>Content Strategy <span>↓</span></h4>
+          <p>Engage your audience with high-quality content strategies designed to drive conversions and build trust.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="right">
+      <img src="business-meeting-about-seo-768x672.jpg" alt="Team Work">
+    </div>
+  </section>
+
+  <!-- SEO Portfolio Section -->
+  <section class="portfolio-section">
+    <h2>Our SEO Portfolio</h2>
+    <div class="underline"></div>
+
+    <div class="portfolio-grid">
+      <img src="business 1.jpg" alt="Portfolio 1">
+      <img src="business 2.jpg" alt="Portfolio 2">
+      <img src="business 3.jpg" alt="Portfolio 3">
+      <img src="business 4.jpg" alt="Portfolio 4">
+    </div>
+  </section>
+
+
+  
+  <section class="team-section">
+    <h2>Our Team</h2>
+    <div class="underline"></div>
+
+    <div class="team-grid">
+      <div class="team-member">
+        <img src="team 1.png" alt="Team Member 1">
+        <div class="member-name">John Doe</div>
+      </div>
+
+      <div class="team-member">
+        <img src="team 2.png" alt="Team Member 2">
+        <div class="member-name">Sarah Smith</div>
+      </div>
+
+      <div class="team-member">
+        <img src="team 3.jpg" alt="Team Member 3">
+        <div class="member-name">Mike Johnson</div>
+      </div>
+
+      <div class="team-member">
+        <img src="team 4.jpg" alt="Team Member 4">
+        <div class="member-name">Emma Brown</div>
+      </div>
+    </div>
+  </section>
+
+
+  
+  <div class="marquee-container" style="margin-top: 100px;">
+    <div class="marquee">
+      <img src="nexus.png" alt="Logo 1">
+      <img src="dd.png" alt="Logo 2">
+      <img src="deplex.png" alt="Logo 3">
+      <img src="adt-town-car.png" alt="Logo 4">
+      <img src="nexus.png" alt="Logo 5">
+    </div>
+  </div>
+
+
+
+
+
+  <section class="testimonial-section">
+  <div class="container">
+    <div class="row align-items-center">
+      
+      <!-- Left Heading -->
+      <div class="col-md-5 testimonial-heading">
+        <small>REAL TESTIMONIALS</small>
+        <h2 class="fw-bold">What They Say About Our Company?</h2>
+        <div class="nav-arrows d-flex">
+          <button id="prevBtn">&#8592;</button>
+          <button id="nextBtn">&#8594;</button>
+        </div>
+      </div>
+
+      <!-- Right Testimonial -->
+      <div class="col-md-7 position-relative">
+        <div class="testimonial-wrapper">
+          <!-- Purple background -->
+          <div class="testimonial-bg"></div>
+
+          <!-- White cards -->
+          <div class="testimonial-box active">
+            <p>Running UAE Uniforms for years, I've seen trends come and go, but there's one constant: UnitedSoft. For nine years, they've been the threads weaving our online success...</p>
+            <div class="testimonial-author">Adnan</div>
+            <div class="testimonial-role">CEO</div>
+          </div>
+
+          <div class="testimonial-box">
+            <p>UnitedSoft transformed our online business. Their creativity and dedication are unmatched. Highly recommended for anyone who wants real results!</p>
+            <div class="testimonial-author">Sara</div>
+            <div class="testimonial-role">Marketing Manager</div>
+          </div>
+
+          <div class="testimonial-box">
+            <p>The best team we've worked with. They deliver on time, and their SEO results are amazing!</p>
+            <div class="testimonial-author">Ali</div>
+            <div class="testimonial-role">Entrepreneur</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+
+<!-- Footer -->
+<footer>
+  <div class="container">
+    <div class="row text-md-start text-center">
+      <!-- Company Info -->
+      <div class="col-md-3">
+        <img src="footer-logo  4.png" 
+             alt="Logo" 
+             class="mb-3 footer-logo">
+        <p>Pakistan's top IT firm, United Software Solutions, excels in software, SEO, web, app development, and digital marketing.</p>
+        <div class="social-icons d-flex justify-content-md-start justify-content-center">
+          <a href="#"><i class="fab fa-facebook-f"></i></a>
+          <a href="#"><i class="fab fa-linkedin-in"></i></a>
+          <a href="#"><i class="fab fa-youtube"></i></a>
+        </div>
+      </div>
+
+      <!-- Services -->
+      <div class="col-md-3">
+        <h5>Our Services</h5>
+        <a href="#">Web Development</a>
+        <a href="#">Mobile Apps Development</a>
+        <a href="#">E-Commerce Solutions</a>
+        <a href="#">WordPress Development</a>
+        <a href="#">SEO/SEM</a>
+        <a href="#">Internet Marketing</a>
+      </div>
+
+      <!-- Useful Links -->
+      <div class="col-md-3">
+        <h5>Useful Links</h5>
+        <a href="#">About Us</a>
+        <a href="#">Services</a>
+        <a href="#">Portfolio</a>
+        <a href="#">Apply for Internship</a>
+        <a href="#">Career</a>
+        <a href="#">Contact Us</a>
+      </div>
+
+      <!-- Contacts -->
+      <div class="col-md-3">
+        <h5>Contacts</h5>
+        <p><strong>Address:</strong> First Floor, Mobil 1 Auto Spa, M A Jinnah Road Multan, Punjab</p>
+        <p><strong>Email:</strong> info@unitedsoft.net</p>
+        <p><strong>Phone:</strong> (+92) 313 6335448</p>
+        <p><strong>Timing:</strong> Mon to Sat 9:00 am – 18:00 pm</p>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      United Software Solutions | All rights reserved © 2012 – 2025
+    </div>
+  </div>
+</footer>
+
+<!-- Scroll To Top Button -->
+<button id="scrollTopBtn"><i class="fas fa-arrow-up"></i></button>
+
+<script>
+  const scrollBtn = document.getElementById("scrollTopBtn");
+
+  window.onscroll = function() {
+    if (document.body.scrollTop > 200 || document.documentElement.scrollTop > 200) {
+      scrollBtn.style.display = "flex";
+    } else {
+      scrollBtn.style.display = "none";
+    }
+  };
+
+  scrollBtn.addEventListener("click", () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+</script>
+
+<script>
+  const boxes = document.querySelectorAll(".testimonial-box");
+  let index = 0;
+
+  function showTestimonial(i) {
+    boxes.forEach((box, idx) => {
+      box.classList.remove("active");
+      if (idx === i) {
+        box.classList.add("active");
+      }
+    });
+  }
+
+  document.getElementById("prevBtn").addEventListener("click", () => {
+    index = (index - 1 + boxes.length) % boxes.length;
+    showTestimonial(index);
+  });
+
+  document.getElementById("nextBtn").addEventListener("click", () => {
+    index = (index + 1) % boxes.length;
+    showTestimonial(index);
+  });
+</script>
+
+  <script>
+    // Counter Animation
+    const counters = document.querySelectorAll('.counter');
+    const speed = 200; // lower = faster
+
+    counters.forEach(counter => {
+      const updateCount = () => {
+        const target = +counter.getAttribute('data-target');
+        const count = +counter.innerText;
+        const increment = Math.ceil(target / speed);
+
+        if (count < target) {
+          counter.innerText = count + increment;
+          setTimeout(updateCount, 20);
+        } else {
+          counter.innerText = target;
+        }
+      };
+
+      updateCount();
+    });
+  </script>
+
+  <!-- YouTube API Script -->
+  <script>
+    let player;
+
+    // YouTube API load
+    function onYouTubeIframeAPIReady() {
+      player = new YT.Player('youtubeVideo');
+    }
+
+    // Stop video function
+    function stopVideo() {
+      if (player) {
+        player.stopVideo();
+      }
+    }
+
+    // Load YouTube Iframe API
+    let tag = document.createElement('script');
+    tag.src = "https://www.youtube.com/iframe_api";
+    let firstScriptTag = document.getElementsByTagName('script')[0];
+    firstScriptTag.parentNode.insertBefore(tag, firstScriptTag);
+  </script>
+
+  <!-- Form submission handling -->
+  <script>
+    document.getElementById('internshipForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      
+      // Here you would normally send the form data to a server
+      // For this example, we'll just show an alert and close the modal
+      
+      alert('Thank you for your internship application! We will review it and get back to you soon.');
+      
+      // Close the modal
+      const modal = bootstrap.Modal.getInstance(document.getElementById('internshipModal'));
+      modal.hide();
+      
+      // Reset the form
+      this.reset();
+    });
+  </script>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

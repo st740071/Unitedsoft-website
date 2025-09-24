@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us - United Soft</title>
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Font Awesome for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    /* Navbar gradient background */
+    .navbar {
+      background: linear-gradient(90deg, #2a00b7, #00c6ff);
+      padding: 0.8rem 2rem;
+    }
+    /* Navbar links */
+    .navbar-nav .nav-link {
+      color: white !important;
+      font-weight: 500;
+      margin: 0 12px;
+      transition: color 0.3s ease;
+    }
+    .navbar-nav .nav-link:hover {
+      color: #ffd700 !important;
+    }
+    /* Apply button */
+    .apply-btn {
+      background: white;
+      color: #00aaff;
+      font-weight: 500;
+      border-radius: 50px;
+      padding: 8px 20px;
+      text-decoration: none;
+      transition: 0.3s;
+      cursor: pointer;
+    }
+    .apply-btn:hover {
+      background: #f1f1f1;
+      color: #0077cc;
+    }
+    /* Logo image */
+    .navbar-brand img {
+      height: 40px;
+    }
+    
+    /* About Us Hero Section */
+    .about-hero {
+      background: linear-gradient(135deg, #2a00b7, #00c6ff);
+      color: white;
+      padding: 100px 0 80px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .about-hero h1 {
+      font-size: 3.5rem;
+      font-weight: 700;
+      margin-bottom: 20px;
+    }
+    .about-hero p {
+      font-size: 1.2rem;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    
+    /* About Content Section */
+    .about-content {
+      padding: 80px 0;
+    }
+    .about-content h2 {
+      color: #2a00b7;
+      font-weight: 700;
+      margin-bottom: 30px;
+      position: relative;
+    }
+    .about-content h2:after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 0;
+      width: 70px;
+      height: 4px;
+      background: #00c6ff;
+    }
+    .about-content p {
+      font-size: 1.1rem;
+      line-height: 1.8;
+      margin-bottom: 25px;
+      color: #444;
+    }
+    
+    /* Mission Vision Section */
+    .mission-vision {
+      background: #f8f9fa;
+      padding: 80px 0;
+    }
+    .card {
+      border: none;
+      border-radius: 15px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+      transition: transform 0.3s ease;
+    }
+    .card:hover {
+      transform: translateY(-10px);
+    }
+    .card-icon {
+      width: 80px;
+      height: 80px;
+      background: linear-gradient(135deg, #2a00b7, #00c6ff);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 20px;
+    }
+    .card-icon i {
+      font-size: 2rem;
+      color: white;
+    }
+    .card-title {
+      color: #2a00b7;
+      font-weight: 700;
+    }
+    
+    /* Team Section */
+    .team-section {
+      padding: 80px 0;
+    }
+    .team-member {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+    .team-img {
+      width: 200px;
+      height: 200px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin: 0 auto 20px;
+      border: 5px solid #f8f9fa;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    }
+    .team-name {
+      font-weight: 700;
+      color: #2a00b7;
+      margin-bottom: 5px;
+    }
+    .team-position {
+      color: #00c6ff;
+      font-weight: 500;
+      margin-bottom: 15px;
+    }
+    
+    /* Stats Section */
+    .stats-section {
+      background: linear-gradient(135deg, #2a00b7, #00c6ff);
+      color: white;
+      padding: 80px 0;
+      text-align: center;
+    }
+    .stat-number {
+      font-size: 3rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .stat-title {
+      font-size: 1.2rem;
+      opacity: 0.9;
+    }
+    
+    /* Footer Styling */
+    footer {
+      background: linear-gradient(90deg, #002ead, #0072ff);
+      color: #fff;
+      padding: 60px 0 20px;
+    }
+    footer h5 {
+      font-weight: bold;
+      margin-bottom: 20px;
+    }
+    footer a {
+      color: #dbeafe;
+      text-decoration: none;
+      display: block;
+      margin-bottom: 8px;
+      transition: 0.3s;
+    }
+    footer a:hover {
+      color: #fff;
+      padding-left: 5px;
+    }
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.2);
+      margin-top: 30px;
+      padding-top: 15px;
+      text-align: center;
+      font-size: 14px;
+    }
+    .social-icons a {
+      color: #fff;
+      font-size: 18px;
+      margin-right: 10px;
+      transition: 0.3s;
+    }
+    .social-icons a:hover {
+      color: #ffd700;
+    }
+    .footer-logo {
+      max-width: 100px;
+      height: auto;
+    }
+    
+    /* Scroll to top button */
+    #scrollTopBtn {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      width: 45px;
+      height: 45px;
+      border-radius: 50%;
+      background: #fff;
+      color: #0072ff;
+      border: none;
+      outline: none;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+      cursor: pointer;
+      transition: 0.3s;
+      z-index: 1000;
+    }
+    #scrollTopBtn:hover {
+      background: #0072ff;
+      color: #fff;
+    }
+    
+    /* Responsive adjustments */
+    @media (max-width: 768px) {
+      .about-hero h1 {
+        font-size: 2.5rem;
+      }
+      .about-hero p {
+        font-size: 1rem;
+      }
+      .stat-number {
+        font-size: 2.5rem;
+      }
+      footer {
+        text-align: center;
+      }
+      .social-icons {
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg">
+    <div class="container-fluid">
+      <!-- Logo image -->
+      <a class="navbar-brand" href="#">
+        <img src="footer-logo  4.png" alt="Company Logo">
+      </a>
+
+      <!-- Toggler for mobile -->
+      <button class="navbar-toggler text-white" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <!-- Navbar items -->
+      <div class="collapse navbar-collapse justify-content-center" id="navbarNav">
+        <ul class="navbar-nav mb-2 mb-lg-0">
+          <li class="nav-item"><a class="nav-link" href="#">Home</a></li>
+          <li class="nav-item"><a class="nav-link active" href="#">About Us</a></li>
+          <li class="nav-item"><a class="nav-link" href="#">POS</a></li>
+          <li class="nav-item"><a class="nav-link" href="#">Services</a></li>
+          <li class="nav-item"><a class="nav-link" href="#">Portfolio</a></li>
+          <li class="nav-item"><a class="nav-link" href="#">Blog</a></li>
+          <li class="nav-item"><a class="nav-link" href="#">Contact Us</a></li>
+        </ul>
+      </div>
+
+      <!-- Apply button -->
+      <a href="#" class="apply-btn" data-bs-toggle="modal" data-bs-target="#internshipModal">Apply for Internship</a>
+    </div>
+  </nav>
+
+  <!-- About Us Hero Section -->
+  <section class="about-hero">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-12">
+          <h1>About United Soft</h1>
+          <p>Driving digital innovation since 2012 as Pakistan's premier software house and IT solutions provider</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Content Section -->
+  <section class="about-content">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-6">
+          <h2>IT Companies in Pakistan</h2>
+         <p>United Software Solution stands as one of the best IT Companies in Pakistan, offering a wide range of comprehensive IT services. With a solid reputation in the industry, United Software Solution has established itself as a trusted provider IT services in Pakistan and all around the world. The company excels in various domains, including software development, web design, mobile app development, and IT consulting. We proudly stand as one of the best IT companies in Pakistan. Our skilled team is dedicated to provide best IT services & software solutions and digital services that help businesses grow and succeed. We focus on understanding your needs and delivering results that make a difference. With our innovative approach and commitment to quality,
+           we’re here to help you navigate the digital world with confidence. Let’s work together to achieve your goals and take your business to new heights!</p>
+        </div>
+        <div class="col-lg-6">
+          <img src="it image.png" alt="United Soft Team" class="img-fluid rounded">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Mission Vision Section -->
+  <section class="mission-vision">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-12 text-center mb-5">
+          <h2>Our Core Values</h2>
+          <p class="lead">The principles that guide everything we do</p>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col-md-4 mb-4">
+          <div class="card h-100 p-4 text-center">
+            <div class="card-icon">
+              <i class="fas fa-bullseye"></i>
+            </div>
+            <h3 class="card-title">Our Mission</h3>
+            <p class="card-text">To empower businesses with innovative, reliable, and scalable software solutions that drive growth and digital transformation.</p>
+          </div>
+        </div>
+        <div class="col-md-4 mb-4">
+          <div class="card h-100 p-4 text-center">
+            <div class="card-icon">
+              <i class="fas fa-eye"></i>
+            </div>
+            <h3 class="card-title">Our Vision</h3>
+            <p class="card-text">To be the leading software house in Pakistan, recognized for excellence in technology innovation and customer satisfaction.</p>
+          </div>
+        </div>
+        <div class="col-md-4 mb-4">
+          <div class="card h-100 p-4 text-center">
+            <div class="card-icon">
+              <i class="fas fa-handshake"></i>
+            </div>
+            <h3 class="card-title">Our Promise</h3>
+            <p class="card-text">To deliver exceptional value through cutting-edge solutions, personalized service, and long-term partnerships with our clients.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats Section -->
+  <section class="stats-section">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-12 text-center mb-5">
+          <h2>Our Achievements</h2>
+          <p class="lead">Numbers that speak for our success</p>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col-md-3 col-6 mb-4">
+          <div class="stat-number">500+</div>
+          <div class="stat-title">Happy Clients</div>
+        </div>
+        <div class="col-md-3 col-6 mb-4">
+          <div class="stat-number">3000+</div>
+          <div class="stat-title">Projects Completed</div>
+        </div>
+        <div class="col-md-3 col-6 mb-4">
+          <div class="stat-number">12+</div>
+          <div class="stat-title">Years of Experience</div>
+        </div>
+        <div class="col-md-3 col-6 mb-4">
+          <div class="stat-number">20+</div>
+          <div class="stat-title">Team Members</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Team Section -->
+  <section class="team-section">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-12 text-center mb-5">
+          <h2>Meet our valuable Team Members</h2>
+          <p class="lead">The talented people behind our success</p>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col-lg-3 col-md-6">
+          <div class="team-member">
+            <img src="team 2.png" alt="Team Member" class="team-img">
+            <h4 class="team-name"></h4>
+            <div class="team-position">Muhammad Taqi</div>
+           
+          </div>
+        </div>
+        <div class="col-lg-3 col-md-6">
+          <div class="team-member">
+            <img src="team 4.jpg" alt="Team Member" class="team-img">
+            <h4 class="team-name">Natasha Bilal</h4>
+            <div class="team-position">Technical Director</div>
+          
+          </div>
+        </div>
+        <div class="col-lg-3 col-md-6">
+          <div class="team-member">
+            <img src="team 1.png" alt="Team Member" class="team-img">
+            <h4 class="team-name">Khawar Ayoub</h4>
+            <div class="team-position">Head of Design</div>
+          
+          </div>
+        </div>
+
+
+        
+        <div class="col-lg-3 col-md-6">
+          <div class="team-member">
+            <img src="team 3.jpg" alt="Team Member" class="team-img">
+            <h4 class="team-name">Junaid Ali</h4>
+            <div class="team-position">Head of Design</div>
+            
+          </div>
+        </div>
+
+
+        
+        <div class="col-lg-3 col-md-6">
+          <div class="team-member">
+            <img src="moeed.jpg" alt="Team Member" class="team-img">
+            <h4 class="team-name">Moeed Hussain</h4>
+            <div class="team-position">Head of Design</div>
+          
+          </div>
+        </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="row text-md-start text-center">
+        <!-- Company Info -->
+        <div class="col-md-3">
+          <img src="footer-logo  4.png" 
+               alt="Logo" 
+               class="mb-3 footer-logo">
+          <p>Pakistan's top IT firm, United Software Solutions, excels in software, SEO, web, app development, and digital marketing.</p>
+          <div class="social-icons d-flex justify-content-md-start justify-content-center">
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+            <a href="#"><i class="fab fa-youtube"></i></a>
+          </div>
+        </div>
+
+        <!-- Services -->
+        <div class="col-md-3">
+          <h5>Our Services</h5>
+          <a href="#">Web Development</a>
+          <a href="#">Mobile Apps Development</a>
+          <a href="#">E-Commerce Solutions</a>
+          <a href="#">WordPress Development</a>
+          <a href="#">SEO/SEM</a>
+          <a href="#">Internet Marketing</a>
+        </div>
+
+        <!-- Useful Links -->
+        <div class="col-md-3">
+          <h5>Useful Links</h5>
+          <a href="#">Home</a>
+          <a href="#">About Us</a>
+          <a href="#">Services</a>
+          <a href="#">Portfolio</a>
+          <a href="#">Blog</a>
+          <a href="#">Contact Us</a>
+        </div>
+
+        <!-- Contacts -->
+        <div class="col-md-3">
+          <h5>Contacts</h5>
+          <p><strong>Address:</strong> First Floor, Mobil 1 Auto Spa, M A Jinnah Road Multan, Punjab</p>
+          <p><strong>Email:</strong> info@unitedsoft.net</p>
+          <p><strong>Phone:</strong> (+92) 313 6335448</p>
+          <p><strong>Timing:</strong> Mon to Sat 9:00 am – 18:00 pm</p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        United Software Solutions | All rights reserved © 2012 – 2025
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scroll To Top Button -->
+  <button id="scrollTopBtn"><i class="fas fa-arrow-up"></i></button>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  
+  <script>
+    // Scroll to top functionality
+    const scrollBtn = document.getElementById("scrollTopBtn");
+
+    window.onscroll = function() {
+      if (document.body.scrollTop > 200 || document.documentElement.scrollTop > 200) {
+        scrollBtn.style.display = "flex";
+      } else {
+        scrollBtn.style.display = "none";
+      }
+    };
+
+    scrollBtn.addEventListener("click", () => {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>POS Solutions - United Soft</title>
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Font Awesome for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    /* Navbar gradient background */
+    .navbar {
+      background: linear-gradient(90deg, #2a00b7, #00c6ff);
+      padding: 0.8rem 2rem;
+    }
+    /* Navbar links */
+    .navbar-nav .nav-link {
+      color: white !important;
+      font-weight: 500;
+      margin: 0 12px;
+      transition: color 0.3s ease;
+    }
+    .navbar-nav .nav-link:hover {
+      color: #ffd700 !important;
+    }
+    /* Apply button */
+    .apply-btn {
+      background: white;
+      color: #00aaff;
+      font-weight: 500;
+      border-radius: 50px;
+      padding: 8px 20px;
+      text-decoration: none;
+      transition: 0.3s;
+      cursor: pointer;
+    }
+    .apply-btn:hover {
+      background: #f1f1f1;
+      color: #0077cc;
+    }
+    /* Logo image */
+    .navbar-brand img {
+      height: 40px;
+    }
+    
+    /* Modal styling */
+    .internship-modal .modal-content {
+      border-radius: 15px;
+      overflow: hidden;
+    }
+    .internship-modal .modal-header {
+      background: linear-gradient(90deg, #2a00b7, #00c6ff);
+      color: white;
+    }
+    .internship-modal .btn-close {
+      filter: invert(1);
+    }
+    .internship-modal .form-control:focus {
+      border-color: #2a00b7;
+      box-shadow: 0 0 0 0.25rem rgba(42, 0, 183, 0.25);
+    }
+    .internship-modal .submit-btn {
+      background: linear-gradient(90deg, #2a00b7, #00c6ff);
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 50px;
+      font-weight: 500;
+      width: 100%;
+      transition: 0.3s;
+    }
+    .internship-modal .submit-btn:hover {
+      opacity: 0.9;
+      transform: translateY(-2px);
+    }
+    
+    /* POS Hero Section */
+    .pos-hero {
+      position: relative;
+      text-align: center;
+      color: white;
+      padding: 120px 20px 100px;
+      background: linear-gradient(135deg, #2a00b7, #00c6ff);
+      overflow: hidden;
+    }
+
+    .pos-hero h1 {
+      font-size: 3.5rem;
+      margin: 0;
+      font-weight: bold;
+      animation: fadeInDown 2s ease-in-out;
+    }
+
+    .pos-hero p {
+      max-width: 700px;
+      margin: 20px auto 30px;
+      font-size: 1.2rem;
+      line-height: 1.6;
+      animation: fadeInUp 2s ease-in-out;
+    }
+
+    .pos-hero-btn {
+      background: white;
+      color: #2a00b7;
+      font-weight: 600;
+      border-radius: 50px;
+      padding: 12px 30px;
+      text-decoration: none;
+      transition: 0.3s;
+      display: inline-block;
+      animation: fadeInUp 2s ease-in-out;
+    }
+
+    .pos-hero-btn:hover {
+      background: #f1f1f1;
+      transform: translateY(-3px);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    }
+
+    /* Dots Animation */
+    .dots { 
+      position: absolute; 
+      top: 0; 
+      left: 0; 
+      width: 100%; 
+      height: 100%; 
+      overflow: hidden; 
+      z-index: 1; 
+      pointer-events: none; 
+    }
+    .dot { 
+      position: absolute; 
+      top: calc(var(--i) * 5%); 
+      right: -20px; 
+      width: 10px; 
+      height: 10px; 
+      border-radius: 50%; 
+      background: var(--color); 
+      animation: moveLeft linear infinite; 
+      animation-duration: calc(3s + var(--i) * 0.4s); 
+    }
+    @keyframes moveLeft { 
+      from { transform: translateX(0); opacity: 1; } 
+      to { transform: translateX(-110vw); opacity: 0.6; } 
+    }
+
+    /* POS Features Section */
+    .pos-features {
+      padding: 100px 0;
+      background: #f8f9fa;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 60px;
+    }
+
+    .section-title h2 {
+      font-size: 2.5rem;
+      color: #2a00b7;
+      margin-bottom: 15px;
+    }
+
+    .section-title p {
+      color: #666;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    .feature-card {
+      background: white;
+      border-radius: 15px;
+      padding: 30px;
+      text-align: center;
+      box-shadow: 0 5px 25px rgba(0,0,0,0.08);
+      transition: all 0.3s ease;
+      height: 100%;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+    }
+
+    .feature-icon {
+      width: 80px;
+      height: 80px;
+      margin: 0 auto 20px;
+      background: linear-gradient(135deg, #2a00b7, #00c6ff);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 30px;
+    }
+
+    .feature-card h3 {
+      color: #2a00b7;
+      margin-bottom: 15px;
+    }
+
+    .feature-card p {
+      color: #666;
+    }
+
+    /* POS Systems Section */
+    .pos-systems {
+      padding: 100px 0;
+      background: white;
+    }
+
+    .system-card {
+      background: white;
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 5px 25px rgba(0,0,0,0.08);
+      transition: all 0.3s ease;
+      margin-bottom: 30px;
+    }
+
+    .system-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+    }
+
+    .system-img {
+      height: 200px;
+      overflow: hidden;
+    }
+
+    .system-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+
+    .system-card:hover .system-img img {
+      transform: scale(1.05);
+    }
+
+    .system-content {
+      padding: 25px;
+    }
+
+    .system-content h3 {
+      color: #2a00b7;
+      margin-bottom: 15px;
+    }
+
+    .system-content p {
+      color: #666;
+      margin-bottom: 20px;
+    }
+
+    .system-features {
+      list-style: none;
+      padding: 0;
+      margin-bottom: 25px;
+    }
+
+    .system-features li {
+      padding: 5px 0;
+      color: #555;
+      position: relative;
+      padding-left: 25px;
+    }
+
+    .system-features li:before {
+      content: "✓";
+      color: #2a00b7;
+      position: absolute;
+      left: 0;
+      font-weight: bold;
+    }
+
+    .system-btn {
+      background: linear-gradient(135deg, #2a00b7, #00c6ff);
+      color: white;
+      border: none;
+      border-radius: 50px;
+      padding: 10px 25px;
+      font-weight: 500;
+      transition: 0.3s;
+      display: inline-block;
+      text-decoration: none;
+    }
+
+    .system-btn:hover {
+      opacity: 0.9;
+      transform: translateY(-3px);
+      color: white;
+      box-shadow: 0 5px 15px rgba(42, 0, 183, 0.3);
+    }
+
+    /* Demo Section */
+    .demo-section {
+      padding: 100px 0;
+      background: linear-gradient(135deg, #2a00b7, #00c6ff);
+      color: white;
+      text-align: center;
+    }
+
+    .demo-section h2 {
+      font-size: 2.5rem;
+      margin-bottom: 20px;
+    }
+
+    .demo-section p {
+      max-width: 700px;
+      margin: 0 auto 30px;
+      font-size: 1.1rem;
+    }
+
+    .demo-btn {
+      background: white;
+      color: #2a00b7;
+      font-weight: 600;
+      border-radius: 50px;
+      padding: 12px 30px;
+      text-decoration: none;
+      transition: 0.3s;
+      display: inline-block;
+    }
+
+    .demo-btn:hover {
+      background: #f1f1f1;
+      transform: translateY(-3px);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+      color: #2a00b7;
+    }
+
+    /* Footer */
+    footer {
+      background: linear-gradient(90deg, #002ead, #0072ff);
+      color: #fff;
+      padding: 60px 0 20px;
+      position: relative;
+    }
+
+    footer h5 {
+      font-weight: bold;
+      margin-bottom: 20px;
+    }
+
+    footer a {
+      color: #dbeafe;
+      text-decoration: none;
+      display: block;
+      margin-bottom: 8px;
+      transition: 0.3s;
+    }
+
+    footer a:hover {
+      color: #fff;
+      padding-left: 5px;
+    }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.2);
+      margin-top: 30px;
+      padding-top: 15px;
+      text-align: center;
+      font-size: 14px;
+    }
+
+    .social-icons a {
+      color: #fff;
+      font-size: 18px;
+      margin-right: 10px;
+      transition: 0.3s;
+    }
+
+    .social-icons a:hover {
+      color: #ffd700;
+    }
+
+    /* Footer Logo Size */
+    .footer-logo {
+      max-width: 100px;
+      height: auto;
+    }
+
+    /* Scroll to top button */
+    #scrollTopBtn {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      width: 45px;
+      height: 45px;
+      border-radius: 50%;
+      background: #fff;
+      color: #0072ff;
+      border: none;
+      outline: none;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+      cursor: pointer;
+      transition: 0.3s;
+      z-index: 1000;
+    }
+
+    #scrollTopBtn:hover {
+      background: #0072ff;
+      color: #fff;
+    }
+
+    /* Animations */
+    @keyframes fadeInDown {
+      from { opacity: 0; transform: translateY(-20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .pos-hero h1 {
+        font-size: 2.5rem;
+      }
+      
+      .section-title h2 {
+        font-size: 2rem;
+      }
+      
+      footer {
+        text-align: center;
+      }
+
+      footer .col-md-3 {
+        margin-bottom: 30px;
+      }
+
+      .social-icons {
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg">
+    <div class="container-fluid">
+      <!-- Logo image -->
+      <a class="navbar-brand" href="#">
+        <img src="footer-logo  4.png" alt="Company Logo">
+      </a>
+
+      <!-- Toggler for mobile -->
+      <button class="navbar-toggler text-white" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <!-- Navbar items -->
+      <div class="collapse navbar-collapse justify-content-center" id="navbarNav">
+        <ul class="navbar-nav mb-2 mb-lg-0">
+          <li class="nav-item"><a class="nav-link" href="#">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="index 1.html">About Us</a></li>
+          <li class="nav-item"><a class="nav-link active" href="#">POS</a></li>
+          <li class="nav-item"><a class="nav-link" href="#">Services</a></li>
+          <li class="nav-item"><a class="nav-link" href="#">Portfolio</a></li>
+          <li class="nav-item"><a class="nav-link" href="#">Blog</a></li>
+          <li class="nav-item"><a class="nav-link" href="#">Contact Us</a></li>
+        </ul>
+      </div>
+
+      <!-- Apply button - Now with data attribute to trigger modal -->
+      <a href="#" class="apply-btn" data-bs-toggle="modal" data-bs-target="#internshipModal">Apply for Internship</a>
+    </div>
+  </nav>
+
+  <!-- Internship Application Modal -->
+  <div class="modal fade internship-modal" id="internshipModal" tabindex="-1" aria-labelledby="internshipModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="internshipModalLabel">Apply for Internship</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <form id="internshipForm">
+            <div class="mb-3">
+              <label for="fullName" class="form-label">Full Name</label>
+              <input type="text" class="form-control" id="fullName" required>
+            </div>
+            <div class="mb-3">
+              <label for="email" class="form-label">Email Address</label>
+              <input type="email" class="form-control" id="email" required>
+            </div>
+            <div class="mb-3">
+              <label for="phone" class="form-label">Phone Number</label>
+              <input type="tel" class="form-control" id="phone" required>
+            </div>
+            <div class="mb-3">
+              <label for="education" class="form-label">Education Level</label>
+              <select class="form-select" id="education" required>
+                <option value="" selected disabled>Select your education level</option>
+                <option value="highschool">High School</option>
+                <option value="bachelor">Bachelor's Degree</option>
+                <option value="master">Master's Degree</option>
+                <option value="phd">PhD</option>
+              </select>
+            </div>
+            <div class="mb-3">
+              <label for="field" class="form-label">Field of Interest</label>
+              <select class="form-select" id="field" required>
+                <option value="" selected disabled>Select your field of interest</option>
+                <option value="web">Web Development</option>
+                <option value="mobile">Mobile App Development</option>
+                <option value="design">UI/UX Design</option>
+                <option value="seo">SEO/Digital Marketing</option>
+                <option value="data">Data Science</option>
+              </select>
+            </div>
+            <div class="mb-3">
+              <label for="message" class="form-label">Why are you interested in this internship?</label>
+              <textarea class="form-control" id="message" rows="3" required></textarea>
+            </div>
+            <div class="mb-3">
+              <label for="resume" class="form-label">Upload Resume (PDF, DOC, DOCX)</label>
+              <input type="file" class="form-control" id="resume" accept=".pdf,.doc,.docx" required>
+            </div>
+            <button type="submit" class="submit-btn">Submit Application</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- POS Hero Section -->
+  <section class="pos-hero">
+    <!-- Dots Animation -->
+    <div class="dots">
+      <div class="dot" style="--i:1; --color:#ff4081;"></div>
+      <div class="dot" style="--i:2; --color:#ffeb3b;"></div>
+      <div class="dot" style="--i:3; --color:#4caf50;"></div>
+      <div class="dot" style="--i:4; --color:#ff9800;"></div>
+      <div class="dot" style="--i:5; --color:#03a9f4;"></div>
+      <div class="dot" style="--i:6; --color:#e91e63;"></div>
+      <div class="dot" style="--i:7; --color:#9c27b0;"></div>
+      <div class="dot" style="--i:8; --color:#8bc34a;"></div>
+      <div class="dot" style="--i:9; --color:#ffc107;"></div>
+      <div class="dot" style="--i:10; --color:#00bcd4;"></div>
+    </div>
+
+    <div class="container">
+      <h1>Point of Sale Solutions</h1>
+      <p>Transform your business operations with our advanced POS systems designed for efficiency, accuracy, and growth.</p>
+      <a href="#demo" class="pos-hero-btn">Request a Demo</a>
+    </div>
+  </section>
+
+  <!-- POS Features Section -->
+  <section class="pos-features">
+    <div class="container">
+      <div class="section-title">
+        <h2>Why Choose Our POS Systems</h2>
+        <p>Our comprehensive point of sale solutions are designed to streamline your business operations and enhance customer experience.</p>
+      </div>
+
+      <div class="row">
+        <div class="col-md-4 mb-4">
+          <div class="feature-card">
+            <div class="feature-icon">
+              <i class="fas fa-tachometer-alt"></i>
+            </div>
+            <h3>Efficient Operations</h3>
+            <p>Streamline your sales process, inventory management, and customer transactions with our intuitive POS systems.</p>
+          </div>
+        </div>
+
+        <div class="col-md-4 mb-4">
+          <div class="feature-card">
+            <div class="feature-icon">
+              <i class="fas fa-chart-line"></i>
+            </div>
+            <h3>Real-Time Analytics</h3>
+            <p>Make data-driven decisions with comprehensive reports and analytics on sales, inventory, and customer behavior.</p>
+          </div>
+        </div>
+
+        <div class="col-md-4 mb-4">
+          <div class="feature-card">
+            <div class="feature-icon">
+              <i class="fas fa-mobile-alt"></i>
+            </div>
+            <h3>Mobile Compatibility</h3>
+            <p>Manage your business on the go with our mobile-friendly POS solutions that work across all devices.</p>
+          </div>
+        </div>
+
+        <div class="col-md-4 mb-4">
+          <div class="feature-card">
+            <div class="feature-icon">
+              <i class="fas fa-database"></i>
+            </div>
+            <h3>Inventory Management</h3>
+            <p>Track stock levels, set automatic reorder points, and manage suppliers all from one centralized system.</p>
+          </div>
+        </div>
+
+        <div class="col-md-4 mb-4">
+          <div class="feature-card">
+            <div class="feature-icon">
+              <i class="fas fa-users"></i>
+            </div>
+            <h3>Customer Management</h3>
+            <p>Build customer profiles, track purchase history, and implement loyalty programs to increase retention.</p>
+          </div>
+        </div>
+
+        <div class="col-md-4 mb-4">
+          <div class="feature-card">
+            <div class="feature-icon">
+              <i class="fas fa-shield-alt"></i>
+            </div>
+            <h3>Secure Transactions</h3>
+            <p>Protect your business and customer data with our secure, encrypted payment processing systems.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- POS Systems Section -->
+  <section class="pos-systems">
+    <div class="container">
+      <div class="section-title">
+        <h2>Our POS Solutions</h2>
+        <p>Customized point of sale systems designed for various industries and business sizes.</p>
+      </div>
+
+      <div class="row">
+        <div class="col-lg-6 mb-4">
+          <div class="system-card">
+            <div class="system-img">
+              <img src="image 1.jpg" alt="Retail POS System">
+            </div>
+            <div class="system-content">
+              <h3>Retail POS System</h3>
+              <p>Complete point of sale solution for retail stores with inventory management, customer loyalty, and sales reporting.</p>
+              <ul class="system-features">
+                <li>Barcode scanning and label printing</li>
+                <li>Inventory tracking and management</li>
+                <li>Customer relationship management</li>
+                <li>Sales and tax reporting</li>
+                <li>Multi-store support</li>
+              </ul>
+              <a href="#" class="system-btn">Learn More</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-6 mb-4">
+          <div class="system-card">
+            <div class="system-img">
+              <img src="" alt="Restaurant POS System">
+            </div>
+            <div class="system-content">
+              <h3>Restaurant POS System</h3>
+              <p>Specialized POS for restaurants with table management, kitchen display, and online ordering integration.</p>
+              <ul class="system-features">
+                <li>Table and floor plan management</li>
+                <li>Kitchen order display system</li>
+                <li>Online ordering integration</li>
+                <li>Menu and ingredient management</li>
+                <li>Staff performance tracking</li>
+              </ul>
+              <a href="#" class="system-btn">Learn More</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-6 mb-4">
+          <div class="system-card">
+            <div class="system-img">
+              <img src="clients-assisted-by-salesman-eco-store.jpg" alt="Service Business POS">
+            </div>
+            <div class="system-content">
+              <h3>Service Business POS</h3>
+              <p>POS solution for service-based businesses with appointment scheduling, client management, and payment processing.</p>
+              <ul class="system-features">
+                <li>Appointment and scheduling system</li>
+                <li>Client history and preferences</li>
+                <li>Staff commission tracking</li>
+                <li>Service and package management</li>
+                <li>Membership and loyalty programs</li>
+              </ul>
+              <a href="#" class="system-btn">Learn More</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-6 mb-4">
+          <div class="system-card">
+            <div class="system-img">
+              <img src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Enterprise POS Solution">
+            </div>
+            <div class="system-content">
+              <h3>Enterprise POS Solution</h3>
+              <p>Comprehensive POS for large businesses with multi-location support, advanced analytics, and custom integrations.</p>
+              <ul class="system-features">
+                <li>Multi-location inventory management</li>
+                <li>Advanced reporting and analytics</li>
+                <li>Custom integration capabilities</li>
+                <li>Centralized management console</li>
+                <li>Scalable for business growth</li>
+              </ul>
+              <a href="#" class="system-btn">Learn More</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Demo Section -->
+  <section class="demo-section" id="demo">
+    <div class="container">
+      <h2>Ready to Transform Your Business?</h2>
+      <p>Schedule a free demo of our POS systems and discover how our solutions can streamline your operations and boost your sales.</p>
+      <a href="#" class="demo-btn">Request a Demo</a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="row text-md-start text-center">
+        <!-- Company Info -->
+        <div class="col-md-3">
+          <img src="footer-logo  4.png" 
+               alt="Logo" 
+               class="mb-3 footer-logo">
+          <p>Pakistan's top IT firm, United Software Solutions, excels in software, SEO, web, app development, and digital marketing.</p>
+          <div class="social-icons d-flex justify-content-md-start justify-content-center">
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+            <a href="#"><i class="fab fa-youtube"></i></a>
+          </div>
+        </div>
+
+        <!-- Services -->
+        <div class="col-md-3">
+          <h5>Our Services</h5>
+          <a href="#">Web Development</a>
+          <a href="#">Mobile Apps Development</a>
+          <a href="#">E-Commerce Solutions</a>
+          <a href="#">WordPress Development</a>
+          <a href="#">SEO/SEM</a>
+          <a href="#">Internet Marketing</a>
+        </div>
+
+        <!-- Useful Links -->
+        <div class="col-md-3">
+          <h5>Useful Links</h5>
+          <a href="#">About Us</a>
+          <a href="#">Services</a>
+          <a href="#">Portfolio</a>
+          <a href="#">Apply for Internship</a>
+          <a href="#">Career</a>
+          <a href="#">Contact Us</a>
+        </div>
+
+        <!-- Contacts -->
+        <div class="col-md-3">
+          <h5>Contacts</h5>
+          <p><strong>Address:</strong> First Floor, Mobil 1 Auto Spa, M A Jinnah Road Multan, Punjab</p>
+          <p><strong>Email:</strong> info@unitedsoft.net</p>
+          <p><strong>Phone:</strong> (+92) 313 6335448</p>
+          <p><strong>Timing:</strong> Mon to Sat 9:00 am – 18:00 pm</p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        United Software Solutions | All rights reserved © 2012 – 2025
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scroll To Top Button -->
+  <button id="scrollTopBtn"><i class="fas fa-arrow-up"></i></button>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  
+  <script>
+    // Scroll to top button
+    const scrollBtn = document.getElementById("scrollTopBtn");
+
+    window.onscroll = function() {
+      if (document.body.scrollTop > 200 || document.documentElement.scrollTop > 200) {
+        scrollBtn.style.display = "flex";
+      } else {
+        scrollBtn.style.display = "none";
+      }
+    };
+
+    scrollBtn.addEventListener("click", () => {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    // Form submission handling
+    document.getElementById('internshipForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      
+      // Here you would normally send the form data to a server
+      // For this example, we'll just show an alert and close the modal
+      
+      alert('Thank you for your internship application! We will review it and get back to you soon.');
+      
+      // Close the modal
+      const modal = bootstrap.Modal.getInstance(document.getElementById('internshipModal'));
+      modal.hide();
+      
+      // Reset the form
+      this.reset();
+    });
+  </script>
+</body>
+</html>
